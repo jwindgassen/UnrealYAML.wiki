@@ -8,7 +8,7 @@ Below are some more examples, that show the basic functionality for C++ and Blue
 
 ## Creating a YAML File
 Here, we will create some simple YAML File using UnrealYAML
-#### C++
+### C++
 ```c++
 FYamlNode Node; // Create an empty Node
 
@@ -32,10 +32,6 @@ check(Node["fibonacci"].IsSequence())
 // Write to file
 UYamlParsing::WriteYamlToFile(FPaths::ProjectDir() + "example1.yml", Node);
 ```
-#### Blueprint
-We currently do not support creating YAML files with mixed types. You can create Unreal Arrays, Sets, Maps, and Scalar Values to YAML though.
-![image](https://user-images.githubusercontent.com/75307755/215776400-d4850402-cd2d-4b20-8ebb-7aea13118c18.png)
-
 #### Result
 ```yaml
 message: Hello, World!
@@ -44,10 +40,14 @@ origin: [1, 2, 3]
 fibonacci: [0, 1, 1, 2, 3, 5, 13, The End!]
 ```
 
+### Blueprint
+We currently do not support creating YAML files with mixed types. You can convert Unreal Arrays, Sets, Maps, and Scalar Values to YAML though.
+![image](https://user-images.githubusercontent.com/75307755/215776400-d4850402-cd2d-4b20-8ebb-7aea13118c18.png)
+
 
 ## Reading a YAML File
 Reading in the file created above, we can read and convert the contents:
-#### C++
+### C++
 ```c++
 FYamlNode Node;
 UYamlParsing::LoadYamlFromFile(FPaths::ProjectDir() + "example1.yml", Node);  // Load and Parse from file
@@ -64,7 +64,7 @@ for (const auto& Fib : Node["fibonacci"]) {
 }
 UE_LOG(LogTemp, Log, TEXT("%d"), Sum)
 ```
-#### Blueprint
+### Blueprint
 We currently do not support converting YAML files with mixed types. You can convert them to Unreal Arrays, Sets, Maps, and Scalars though.
 ![image](https://user-images.githubusercontent.com/75307755/215778228-d348f21e-8568-451e-a02e-93ed8c08cde8.png)
 
@@ -115,7 +115,7 @@ struct FExampleStruct {
 };
 ```
 
-#### C++
+### C++
 ```c++
 FYamlNode Node;
 UYamlParsing::LoadYamlFromFile(FPaths::ProjectDir() + "example2.yml", Node);  // Load and Parse from file
@@ -125,7 +125,7 @@ ParseNodeIntoStruct(Node, Struct);
 
 UE_LOG(LogTemp, Log, TEXT("%s"), *Struct.Substruct.Flags[2])
 ```
-#### Blueprint
+### Blueprint
 ![image](https://user-images.githubusercontent.com/75307755/215790303-d0eaf8f6-be0c-4da2-8308-cb95a5b07652.png)
 
 :warning: **Note:**
