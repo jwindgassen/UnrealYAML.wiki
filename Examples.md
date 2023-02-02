@@ -8,6 +8,7 @@ Below are some more examples, that show the basic functionality for C++ and Blue
 
 ## Creating a YAML File
 Here, we will create some simple YAML File using UnrealYAML
+
 ### C++
 ```c++
 FYamlNode Node; // Create an empty Node
@@ -32,7 +33,11 @@ check(Node["fibonacci"].IsSequence())
 // Write to file
 UYamlParsing::WriteYamlToFile(FPaths::ProjectDir() + "example1.yml", Node);
 ```
-#### Result
+
+### Blueprint
+![image](https://user-images.githubusercontent.com/75307755/216310396-4a428c4d-7af6-461b-b64d-ece165e8a554.png)
+
+### Result
 ```yaml
 message: Hello, World!
 answer: 42
@@ -40,9 +45,6 @@ origin: [1, 2, 3]
 fibonacci: [0, 1, 1, 2, 3, 5, 13, The End!]
 ```
 
-### Blueprint
-We currently do not support creating YAML files with mixed types. You can convert Unreal Arrays, Sets, Maps, and Scalar Values to YAML though.
-![image](https://user-images.githubusercontent.com/75307755/215776400-d4850402-cd2d-4b20-8ebb-7aea13118c18.png)
 
 
 ## Reading a YAML File
@@ -65,8 +67,9 @@ for (const auto& Fib : Node["fibonacci"]) {
 UE_LOG(LogTemp, Log, TEXT("%d"), Sum)
 ```
 ### Blueprint
-We currently do not support converting YAML files with mixed types. You can convert them to Unreal Arrays, Sets, Maps, and Scalars though.
-![image](https://user-images.githubusercontent.com/75307755/215778228-d348f21e-8568-451e-a02e-93ed8c08cde8.png)
+![image](https://user-images.githubusercontent.com/75307755/216312973-c03a9112-7559-4860-bbba-9a9a3b313c83.png)
+
+Note: UnrealYAML does not support converting Nodes of type Sequence to an Array of Nodes yet. We use conversion to an Integer Array here instead.
 
 
 
